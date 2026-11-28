@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> SDGs No. 4: Pendidikan Berkualitas </title>
+        <link rel="stylesheet" href="ips.css">
+    </head>
+
+<body>
+
+        <div class="header">
+            <img src="1mainheaderner.jpeg" alt="Header">
+        </div>
+
+    <nav class="navbar">
+            <ul>
+            <li class="dropdown"> <a href="index.html" class="dropbtn">
+            <img src="1mainheaderner.jpeg"> </a>
+            </li>
+
+            <li class="dropdown"> <a href="sdgs.html" class="dropbtn">
+            <img src="8kerjasamasdgsner.jpeg"> </a>
+                <div class="dropdown-content">
+                    <a href="#kerjasamabilateral">
+                    <img src="6kerjasamabila.png"> </a>
+                    <a href="#kerjasamaregional">
+                    <img src="4headerregional.jpeg"> </a>
+                    <a href="#kerjasamamultirateral">
+                    <img src="3headermultirateral.jpeg"> </a>
+                </div>
+            </li>
+
+            
+
+
+            <li class="dropdown"> <a href="ips.html">
+            <img src="2headerips.jpeg"> </a>
+            </li>
+
+            <li class="dropdown"> <a href="tentangkami.html">
+            <img src="5abtme.png"> </a>
+            </li>
+
+            <li class="dropdown"> <a href="daftarpustaka.html">
+            <img src="7dafpus.png"> </a>
+            </li>
+            </ul>
+            
+        </nav>
+
+<div class="biodata">
+        <div class="content">
+            <div class="foto">
+                    <img src="posteripsnerine.png" alt="Foto Masa Kini">
+            </div>
+        </div>
+            
+        <div class="isi">
+            <div class="sdgstitle"> 
+            <p> SDGs dan Poster: Ayo Hidup Sehat! </p> </div>
+            <P class="paragrafpengertiansdgs1"> Sustainable Development Goals (SDGs) merupakan tujuan pembangunan berkelanjutan yang bertujuan untuk menciptakan kehidupan yang lebih sejahtera, adil, dan berkelanjutan bagi seluruh masyarakat. SDGs memiliki 17 tujuan global yang disepakati oleh negara-negara PBB pada tahun 2015. SDGs dibuat untuk mengatasi berbagai permasalahan dunia, seperti kemiskinan, ketidaksetaraan, perubahan iklim, dan kerusakan lingkungan, serta menciptakan masa depan lebih baik bagi semua orang.
+ </P>
+        </div>
+    </div>
+
+      <div class="container">
+    <h2>SDG Spin Wheel</h2> 
+
+
+    <div class="wheel-wrap">
+      <div class="arrow"></div>
+      <canvas id="canvas" width="400" height="400"></canvas>
+      <div class="middle-dot" id="dot">17</div>
+    </div>
+
+    <button id="spinBtn">BERHENTI</button>
+    <p id="output">Spinning...</p>
+  </div>
+
+  <script>
+    const items = [
+      "1. No Poverty",
+      "2. Zero Hunger",
+      "3. Good Health",
+      "4. Quality Education",
+      "5. Gender Equality",
+      "6. Clean Water",
+      "7. Clean Energy",
+      "8. Decent Work",
+      "9. Innovation",
+      "10. Reduced Inequalities",
+      "11. Sustainable Cities",
+      "12. Responsible Consumption",
+      "13. Climate Action",
+      "14. Life Below Water",
+      "15. Life on Land",
+      "16. Peace & Justice",
+      "17. Partnerships"
+    ];
+
+    const colors = [
+      "#ffb3ba", "#ffdfba", "#ffffba", "#baffc9", "#bae1ff",
+      "#f3c6ff", "#ffc8dd", "#bde0fe", "#cdeac0", "#ffd6a5",
+      "#fdffb6", "#caffbf", "#9bf6ff", "#a0c4ff", "#bdb2ff",
+      "#ffc6ff", "#ffadad"
+    ];
+
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const btn = document.getElementById("spinBtn");
+    const output = document.getElementById("output");
+    const dot = document.getElementById("dot");
+
+    const total = items.length;
+    const step = (2 * Math.PI) / total;
+    let rotation = 0;
+    let speed = 0.07;
+    let isSpinning = true;
+    let isStopping = false;
+
+    function drawWheel() {
+      ctx.clearRect(0, 0, 400, 400);
+
+      for (let i = 0; i < total; i++) {
+        const startAngle = rotation + i * step;
+
+        ctx.beginPath();
+        ctx.moveTo(200, 200);
+        ctx.arc(200, 200, 190, startAngle, startAngle + step);
+        ctx.fillStyle = colors[i];
+        ctx.fill();
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(200, 200);
+        ctx.rotate(startAngle + step / 2);
+        ctx.fillStyle = "#444";
+        ctx.font = "bold 14px Arial";
+        ctx.fillText(i + 1, 155, 5);
+        ctx.restore();
+      }
+    }
+
+    function update() {
+      if (isSpinning) {
+        rotation += speed;
+
+        if (isStopping) {
+          speed *= 0.96;
+          if (speed < 0.002) {
+            isSpinning = false;
+            isStopping = false;
+            checkResult();
+          }
+        }
+      }
+
+      drawWheel();
+      requestAnimationFrame(update);
+    }
+
+    function checkResult() {
+      const topPos = (1.5 * Math.PI - (rotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+      const index = Math.floor(topPos / step);
+      output.innerText = items[index];
+      dot.innerText = index + 1;
+      btn.innerText = "PUTAR LAGI";
+      btn.disabled = false;
+    }
+
+    btn.addEventListener("click", function () {
+      if (isSpinning) {
+        isStopping = true;
+        btn.disabled = true;
+      } else {
+        speed = 0.08 + Math.random() * 0.04;
+        isSpinning = true;
+        dot.innerText = "17";
+        output.innerText = "Spinning...";
+        btn.innerText = "BERHENTI";
+      }
+    });
+
+    update();
+  </script>
+
+  <div class="biodata2">
+        <div class="content2">
+            <div class="foto2">
+                    <img src="sdgs3hidupsehat.jpg" alt="Foto Masa Kini">
+            </div>
+        </div>
+            
+        <div class="isi2">
+            <div class="sdgstitle2"> 
+            <p> SDGs Pilihan - SDGs 3 </p> </div>
+            <P class="paragrafpengertiansdgs1"> SDG 3 bertujuan untuk memastikan setiap orang memiliki kehidupan yang sehat dan mendukung kesejahteraan bagi semua usia. Tujuan ini mencakup peningkatan kualitas pelayanan kesehatan, pencegahan penyakit, serta meningkatkan kesadaran masyarakat akan pentingnya menjaga kesehatan fisik dan mental.
+ </P>
+        </div>
+    </div>
+
+
+     <div class="footer">
+            <p class="footer"> Nerine 95/25 </p>
+        </div>
+</body>
+</html>

@@ -1,0 +1,404 @@
+.header{
+  display: flex;
+  align-items: center; 
+}
+
+.header img {   
+  display: block;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+@font-face {
+    font-family: "garet";
+    src: url(garet/Garet-Book.otf);
+}
+
+
+body{
+    background-image: url(https://static.vecteezy.com/system/resources/thumbnails/077/320/008/small/mother-texture-plaid-seamless-shop-pattern-check-tartan-october-background-fabric-textile-in-light-and-teal-colors-vector.jpg);
+    background-attachment:fixed;
+    background-size: cover;
+    background-position: center;
+    overflow-x: hidden
+}
+
+ul{
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: rgb(255, 180, 193);
+}
+
+li{
+    float: left;
+}
+
+li a, .dropbtn{
+    display: inline-block;
+    color: brown;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+li a:hover,.dropdown:hover .dropbtn{
+    background-color: beige;
+}
+
+li.dropdown{
+    display: inline-block;
+}
+
+.dropdown-content{
+    display: none;
+    position: absolute;
+    background-color: rgb(255, 180, 193);
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px;
+    z-index: 1;
+}
+
+.dropdown-content a{
+    color: brown;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+}
+
+.dropdown-content a:hover{
+    background-color: beige;
+}
+
+.dropdown:hover .dropdown-content{
+    display: block;
+}
+
+.navbar {
+  width: auto;
+  background-color: #f05c77; 
+  display: flex;
+  justify-content: center; 
+  align-items: center;
+  padding: 5px 0;
+  margin: 0;
+  box-sizing: border-box;
+  margin-bottom: 20px;
+}
+
+.navbar img{
+  height: 80px;  
+  width: auto;  
+  display: block;
+}
+
+.navbar img:hover{
+  transform: scale(1.05);
+}
+
+
+
+
+
+
+div.title{
+    background-color: rgb(248, 255, 205);
+    color: rgb(165, 83, 42);
+    font-family: "garet";
+    border-right:15px solid rgb(255, 152, 68);
+    border-radius: 30px;
+}
+
+div.content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 100px;
+    padding: 20px;
+}
+
+div.content img {          
+  height: auto;              
+  border: 2px solid #a85555;
+  border-radius: 15px;
+}
+
+div.foto{
+    position:relative;
+    width: 250px;
+    height: 250px;
+    overflow: hidden;
+    border-radius: 15px;
+    cursor: pointer;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    border: 5px solid rgb(255, 255, 255);
+}
+
+div.foto img{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+
+div.box1{
+  text-align: center;
+  padding: 14px 28px;
+  color: #fff;
+  background: #d74646;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  animation: pulse 2s infinite;
+}
+
+div.box1:hover {
+  transform: scale(1.05);
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(99, 102, 241, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+}
+
+div.box2{
+  text-align: center;
+}
+
+div.galeritujuan{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 40px;
+    text-align: center;
+}
+
+div.galeritujuan img{
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 20px;
+    border: 3px solid rgb(85, 219, 219);
+}
+
+h1{
+  text-align: center;
+  font-family: "stanford-breath";
+}
+
+
+.programsdgs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.box2 {
+  width: 100%;
+  aspect-ratio: 1 / 1; 
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+
+.box2-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+
+.box2:hover .box2-inner {
+  transform: rotateY(180deg);
+}
+
+
+.box2image,
+.box2 p {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+
+.box2image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+.box2 p {
+  box-sizing: border-box;
+  background-color: #fa658b;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  
+  
+  transform: rotateY(180deg) translateY(15px);
+  opacity: 0;
+  transition: transform 0.6s ease, opacity 0.5s ease;
+}
+
+
+.box2:hover p {
+  transform: rotateY(180deg) translateY(0);
+  opacity: 1;
+}
+
+
+
+
+div.titleprogram{
+  background-color: rgb(146, 87, 173);
+  padding: 20px;
+  width: 30%;
+  margin: auto;
+  color: aliceblue;
+}
+
+
+div.titleprogram{
+  transition: all 0.3s ease, opacity 0.3s ease;
+}
+
+div.titleprogram:hover {
+  transform: scale(1.1);
+  box-shadow: 13px 4px 5px rgb(54, 52, 52);
+}
+
+div.titleprogram h1{
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  font-family: "garet";
+}
+
+div.titleprogram h1:hover{
+  -webkit-animation: glow 1s ease-in-out infinite alternate;
+  -moz-animation: glow 1s ease-in-out infinite alternate;
+  animation: glow 1s ease-in-out infinite alternate;
+}
+
+@-webkit-keyframes glow {
+  from {
+    text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #f4c320, 0 0 40px #f4f745, 0 0 50px #d3b127, 0 0 60px #ff983e, 0 0 70px #e8db52;
+  }
+  to {
+    text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #f4c320, 0 0 40px #f4f745, 0 0 50px #d3b127, 0 0 60px #ff983e, 0 0 70px #e8db52;
+  }
+}
+
+div.titleprogram2{
+  background-color: rgb(255, 150, 70);
+  padding: 20px;
+  width: 30%;
+  margin: auto;
+  color: aliceblue;
+}
+
+
+div.titleprogram2{
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+div.titleprogram2:hover {
+  transform: translateY(-8px);
+}
+
+div.titleprogram2 h1{
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  font-family: "garet";
+}
+
+div.titleprogram2 h1:hover{
+  transform: scale(1.05);
+  -webkit-animation: glow 1s ease-in-out infinite alternate;
+  -moz-animation: glow 1s ease-in-out infinite alternate;
+  animation: glow 1s ease-in-out infinite alternate;
+}
+
+@-webkit-keyframes glow {
+  from {
+    text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #f4c320, 0 0 40px #f4f745, 0 0 50px #d3b127, 0 0 60px #ff983e, 0 0 70px #e8db52;
+  }
+  to {
+    text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #f4c320, 0 0 40px #f4f745, 0 0 50px #d3b127, 0 0 60px #ff983e, 0 0 70px #e8db52;
+  }
+}
+
+p{
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+p:hover {
+  transform: translateY(-8px);
+}
+
+p.titleberanda{
+    font-size: 40px;
+    margin-top: 30px;
+    font-family: "garet";
+    background-color: #ff983e00;
+    color: white;
+}
+
+p{
+  background-color: white;
+  padding: 15px;
+  border-radius: 30px;
+  font-family: "garet";
+}
+
+p.paragrafpengertiansdgs1{
+    font-size: 25px;
+    text-align: justify;
+    text-indent: 50px;
+    font-family: "garet";
+    background-color: aliceblue;
+    padding: 30px;
+}
+
+p.footer{
+  font-family: "garet";
+  text-align:center;
+  background-color: white;
+  border-radius: 30px;
+  padding: 25px;
+}
+
+div.welcome h1{
+  font-family: "garet";
+  color: #ffffff;
+  text-shadow: 5px 5px 6px #ffffff;
+}
+
+
+

@@ -1,0 +1,428 @@
+.header{
+  display: flex;
+  align-items: center; 
+}
+
+.header img {   
+  display: block;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+@font-face {
+    font-family: "stanford-breath";
+    src: url(stanford_breath/Stanford_Breath.ttf);
+}
+
+body{
+    background-image: url(https://img.magnific.com/premium-photo/yellow-small-gingham-check-pattern-seamless-background-spring-textile-wrapping-paper_1021328-22009.jpg?semt=ais_hybrid&w=740&q=80);
+    background-attachment:fixed;
+    background-size: cover;
+    background-position: center;
+    overflow-x: hidden
+}
+
+ul{
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: rgb(255, 180, 193);
+}
+
+li{
+    float: left;
+}
+
+li a, .dropbtn{
+    display: inline-block;
+    color: brown;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+li a:hover,.dropdown:hover .dropbtn{
+    background-color: beige;
+}
+
+li.dropdown{
+    display: inline-block;
+}
+
+.dropdown-content{
+    display: none;
+    position: absolute;
+    background-color: rgb(255, 180, 193);
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px;
+    z-index: 1;
+}
+
+.dropdown-content a{
+    color: brown;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+}
+
+.dropdown-content a:hover{
+    background-color: beige;
+}
+
+.dropdown:hover .dropdown-content{
+    display: block;
+}
+
+.navbar {
+  width: auto;
+  background-color: #f05c77; 
+  display: flex;
+  justify-content: center; 
+  align-items: center;
+  padding: 5px 0;
+  margin: 0;
+  box-sizing: border-box;
+  margin-bottom: 20px;
+}
+
+.navbar img{
+  height: 80px;  
+  width: auto;  
+  display: block;
+}
+
+.navbar img:hover{
+  transform: scale(1.05);
+}
+
+
+
+@font-face {
+    font-family: "garet";
+    src: url(garet/Garet-Book.otf);
+}
+
+div.biosdgs{
+    margin: 30px auto;
+    width: 60%;
+    background-color: rgba(195, 255, 235, 0.655);
+    color: rgb(67, 85, 115);
+    padding: 30px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+div.isi{
+    background-color: rgb(240, 255, 235);
+    width: 400px;
+    border-radius: 20px;
+}
+
+div.content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 30px;
+}
+
+div.content img {          
+  height: auto;              
+  border: 2px solid #a85555;
+  border-radius: 15px;
+}
+
+div.foto{
+    position:relative;
+    width: 250px;
+    height: 250px;
+    overflow: hidden;
+    border-radius: 15px;
+    cursor: pointer;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid rgb(187, 96, 96);
+}
+
+div.foto img{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+div.foto img.top{
+    opacity: 0;
+    z-index: 1;
+}
+div.foto:hover img.top{
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+div.sdgstitle{
+    background-color: rgb(219, 126, 235);
+    width: 70%;
+    color: #ffffff;
+    padding: 8px;
+    margin: auto;
+    margin-top: 25px;
+    border-radius: 25px;
+}
+
+
+div.sdgstitle{
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+div.sdgstitle:hover {
+  transform: translateY(-8px);
+}
+
+div.sdgstitle p{
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+div.sdgstitle p:hover{
+  transform: scale(1.05);
+  -webkit-animation: glow 1s ease-in-out infinite alternate;
+  -moz-animation: glow 1s ease-in-out infinite alternate;
+  animation: glow 1s ease-in-out infinite alternate;
+}
+
+@-webkit-keyframes glow {
+  from {
+    text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #f4c320, 0 0 40px #f4f745, 0 0 50px #d3b127, 0 0 60px #ff983e, 0 0 70px #e8db52;
+  }
+  to {
+    text-shadow: 0 0 20px #fff, 0 0 30px #ff4da6, 0 0 40px #ff4da6, 0 0 50px #ff4da6, 0 0 50px #ff4da6, 0 0 20px #ff4da6, 0 0 35px #ff4da6;
+  }
+}
+
+h1{
+  font-family: "garet";
+  font-weight: bolder;
+}
+
+p{
+    padding-inline: 10px;
+    text-align: justify;
+    font-size: 16px;
+    font-family: "garet";
+    line-height: 20px;
+}
+
+p.paragrafpengertiansdgs1{
+    text-align: justify;
+    font-family: "garet";
+}
+
+div.titlesdgs{
+  background-color: rgb(13, 115, 64);
+  padding: 20px;
+  text-align: center;
+  width: 30%;
+  margin: auto;
+  color: aliceblue;
+  font-family: "garet";
+  border-radius: 30px;
+  margin-bottom: 30px;
+}
+
+div.titlesdgs:hover {
+  transform: translateY(-8px);
+}
+
+div.titlesdgs h1{
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+div.titlesdgs h1:hover{
+  transform: scale(1.05);
+  -webkit-animation: glow 1s ease-in-out infinite alternate;
+  -moz-animation: glow 1s ease-in-out infinite alternate;
+  animation: glow 1s ease-in-out infinite alternate;
+}
+
+@-webkit-keyframes glow {
+  from {
+    text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #f4c320, 0 0 40px #f4f745, 0 0 50px #d3b127, 0 0 60px #ff983e, 0 0 70px #e8db52;
+  }
+  to {
+    text-shadow: 0 0 20px #fff, 0 0 30px #d9e84f, 0 0 40px #dbf729, 0 0 50px #ffdb64, 0 0 50px #ffe194, 0 0 20px #f6ff43, 0 0 35px #ffc95c;
+  }
+}
+
+
+
+div.apaitusdgs{
+  background-color: rgb(248, 228, 249);
+  border-radius: 30px;
+  border-right:15px solid rgb(226, 104, 200);
+  padding: 20px;
+  margin-bottom: 33px;
+ 
+
+}
+
+div.maintitle{
+  background-color: rgb(51, 180, 109);
+  padding: 20px;
+  text-align: center;
+  width: 30%;
+  margin: auto;
+  color: aliceblue;
+  font-family: "garet";
+  border-radius: 30px;
+  margin-bottom: 30px;
+}
+
+div.maintitle:hover {
+  transform: translateY(-8px);
+}
+
+div.maintitle h1{
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+div.maintitle h1:hover{
+  transform: scale(1.05);
+  -webkit-animation: glow 1s ease-in-out infinite alternate;
+  -moz-animation: glow 1s ease-in-out infinite alternate;
+  animation: glow 1s ease-in-out infinite alternate;
+}
+
+@-webkit-keyframes glow {
+  from {
+    text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #f4c320, 0 0 40px #f4f745, 0 0 50px #d3b127, 0 0 60px #ff983e, 0 0 70px #e8db52;
+  }
+  to {
+    text-shadow: 0 0 20px #fff, 0 0 30px #d9e84f, 0 0 40px #dbf729, 0 0 50px #ffdb64, 0 0 50px #ffe194, 0 0 20px #f6ff43, 0 0 35px #ffc95c;
+  }
+}
+
+div.biotantangan{
+    margin: 30px auto;
+    width: 70%;
+    background-color: rgba(195, 255, 235, 0.655);
+    color: rgb(67, 85, 115);
+    padding: 30px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+div.isi2{
+    background-color: rgb(240, 255, 235);
+    width: 700px;
+    border-radius: 20px;
+}
+
+div.content2{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+}
+
+div.foto2{
+    position:relative;
+    width: 100px;
+    height: 100px;
+    overflow: hidden;
+    border-radius: 15px;
+    cursor: pointer;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid rgb(187, 96, 96);
+}
+
+div.foto2 img{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+div.foto2 img.top{
+    opacity: 0;
+    z-index: 1;
+}
+div.foto2:hover img.top{
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+div.programsdgs{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    padding: 40px;
+    text-align: center;
+}
+
+div.programsdgs img{
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 20px;
+    border: 3px solid rgb(85, 219, 219);
+}
+
+p.isitantangan{
+    text-align: justify;
+    font-size: 15px;
+    font-family: "garet";
+}
+
+div.box2{
+    background-color: rgb(246, 255, 237);
+    border-radius: 30px;
+}
+
+div.programsdgs2{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 40px;
+    text-align: center;
+    background-color: #f4c320;
+    margin-bottom: 30px;
+    border-radius: 30px;
+}
+
+div.programsdgs2 img{
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 20px;
+    border: 3px solid rgb(85, 219, 219);
+}
+
+p.footer{
+  font-family: "garet";
+  text-align:center;
+  background-color: white;
+  border-radius: 30px;
+  padding: 25px;
+}
+
+
+
+
